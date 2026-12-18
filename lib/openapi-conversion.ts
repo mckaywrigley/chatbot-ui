@@ -117,16 +117,20 @@ export const openapiToFunctions = async (
         properties: {}
       }
 
+      const required: string[] = []
       const reqBody = spec.requestBody?.content?.["application/json"]?.schema
       if (reqBody) {
         schema.properties.requestBody = reqBody
+        if (spec.requestBody.required) required.push("requestBody")
       }
 
       const params = spec.parameters || []
       if (params.length > 0) {
+        const requiredParams: string[] = []
         const paramProperties = params.reduce((acc: any, param: any) => {
           if (param.schema) {
             acc[param.name] = param.schema
+            if (param.required) requiredParams.push(param.name)
           }
           return acc
         }, {})
@@ -135,7 +139,12 @@ export const openapiToFunctions = async (
           type: "object",
           properties: paramProperties
         }
+        if (requiredParams.length > 0) {
+          schema.properties.parameters.required = requiredParams
+          required.push("parameters")
+        }
       }
+      if (required.length > 0) schema.required = required
 
       functions.push({
         type: "function",

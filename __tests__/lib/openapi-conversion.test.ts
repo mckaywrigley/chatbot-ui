@@ -68,6 +68,19 @@ describe("extractOpenapiData for url", () => {
     expect(functions[0].function.name).toBe("GetCurrentWeather")
     expect(functions[1].function.name).toBe("GetWeatherSummary")
   })
+
+  it("only requires the parameters wrapper when a field is required", async () => {
+    const schema = JSON.parse(validSchemaURL)
+    schema.paths["/summary"].get.parameters[0].required = false
+    const { functions } = await openapiToFunctions(schema)
+    const required = functions[0].function.parameters
+    const optional = functions[1].function.parameters
+
+    expect(required.required).toEqual(["parameters"])
+    expect(required.properties.parameters.required).toEqual(["location"])
+    expect(optional.required).toBeUndefined()
+    expect(optional.properties.parameters.required).toBeUndefined()
+  })
 })
 
 const validSchemaBody = JSON.stringify({
@@ -128,6 +141,7 @@ describe("extractOpenapiData for body", () => {
     expect(routes[0].operationId).toBe("GetCurrentWeather")
 
     expect(functions).toHaveLength(1)
+    expect(functions[0].function.parameters.required).toEqual(["requestBody"])
     expect(
       functions[0].function.parameters.properties.requestBody.properties
         .location.type
@@ -334,36 +348,23 @@ describe("extractOpenapiData for body 2", () => {
     expect(routes[0].method).toBe("get")
     expect(routes[0].operationId).toBe("getStockDailyOpenClose")
 
-    expect(functions[0].function.parameters.properties).toHaveProperty(
-      "stocksTicker"
-    )
-    expect(functions[0].function.parameters.properties.stocksTicker.type).toBe(
-      "string"
-    )
     expect(
-      functions[0].function.parameters.properties.stocksTicker
-    ).toHaveProperty("required", true)
-    expect(functions[0].function.parameters.properties).toHaveProperty("date")
-    expect(functions[0].function.parameters.properties.date.type).toBe("string")
-    expect(functions[0].function.parameters.properties.date).toHaveProperty(
-      "format",
-      "date"
-    )
-    expect(functions[0].function.parameters.properties.date).toHaveProperty(
-      "required",
-      true
-    )
+      functions[0].function.parameters.properties.parameters
+    ).toMatchObject({
+      properties: {
+        stocksTicker: { type: "string" },
+        date: { type: "string", format: "date" }
+      },
+      required: ["stocksTicker", "date"]
+    })
     expect(routes[1].path).toBe("/v2/aggs/ticker/{stocksTicker}/prev")
     expect(routes[1].method).toBe("get")
     expect(routes[1].operationId).toBe("getStockPreviousClose")
-    expect(functions[1].function.parameters.properties).toHaveProperty(
-      "stocksTicker"
-    )
-    expect(functions[1].function.parameters.properties.stocksTicker.type).toBe(
-      "string"
-    )
     expect(
-      functions[1].function.parameters.properties.stocksTicker
-    ).toHaveProperty("required", true)
+      functions[1].function.parameters.properties.parameters
+    ).toMatchObject({
+      properties: { stocksTicker: { type: "string" } },
+      required: ["stocksTicker"]
+    })
   })
 })
