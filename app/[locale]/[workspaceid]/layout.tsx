@@ -3,6 +3,7 @@
 import { Dashboard } from "@/components/ui/dashboard"
 import { ChatbotUIContext } from "@/context/context"
 import { getAssistantWorkspacesByWorkspaceId } from "@/db/assistants"
+import { getBuilderProjectsByWorkspaceId } from "@/db/builder"
 import { getChatsByWorkspaceId } from "@/db/chats"
 import { getCollectionWorkspacesByWorkspaceId } from "@/db/collections"
 import { getFileWorkspacesByWorkspaceId } from "@/db/files"
@@ -36,6 +37,7 @@ export default function WorkspaceLayout({ children }: WorkspaceLayoutProps) {
     setAssistants,
     setAssistantImages,
     setChats,
+    setBuilderProjects,
     setCollections,
     setFolders,
     setFiles,
@@ -133,6 +135,13 @@ export default function WorkspaceLayout({ children }: WorkspaceLayoutProps) {
 
     const chats = await getChatsByWorkspaceId(workspaceId)
     setChats(chats)
+
+    try {
+      const builderProjects = await getBuilderProjectsByWorkspaceId(workspaceId)
+      setBuilderProjects(builderProjects)
+    } catch {
+      setBuilderProjects([])
+    }
 
     const collectionData =
       await getCollectionWorkspacesByWorkspaceId(workspaceId)

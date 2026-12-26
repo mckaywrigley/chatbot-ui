@@ -1,5 +1,6 @@
 import { ChatbotUIContext } from "@/context/context"
 import { updateAssistant } from "@/db/assistants"
+import { updateBuilderProject } from "@/db/builder"
 import { updateChat } from "@/db/chats"
 import { updateCollection } from "@/db/collections"
 import { updateFile } from "@/db/files"
@@ -13,6 +14,7 @@ import { ContentType, DataItemType, DataListType } from "@/types"
 import { FC, useContext, useEffect, useRef, useState } from "react"
 import { Separator } from "../ui/separator"
 import { AssistantItem } from "./items/assistants/assistant-item"
+import { BuilderProjectItem } from "./items/builder/builder-project-item"
 import { ChatItem } from "./items/chat/chat-item"
 import { CollectionItem } from "./items/collections/collection-item"
 import { FileItem } from "./items/files/file-item"
@@ -35,6 +37,7 @@ export const SidebarDataList: FC<SidebarDataListProps> = ({
 }) => {
   const {
     setChats,
+    setBuilderProjects,
     setPresets,
     setPrompts,
     setFiles,
@@ -56,6 +59,14 @@ export const SidebarDataList: FC<SidebarDataListProps> = ({
     switch (contentType) {
       case "chats":
         return <ChatItem key={item.id} chat={item as Tables<"chats">} />
+
+      case "builder":
+        return (
+          <BuilderProjectItem
+            key={item.id}
+            project={item as Tables<"builder_projects">}
+          />
+        )
 
       case "presets":
         return <PresetItem key={item.id} preset={item as Tables<"presets">} />
@@ -134,6 +145,7 @@ export const SidebarDataList: FC<SidebarDataListProps> = ({
 
   const updateFunctions = {
     chats: updateChat,
+    builder: updateBuilderProject,
     presets: updatePreset,
     prompts: updatePrompt,
     files: updateFile,
@@ -145,6 +157,7 @@ export const SidebarDataList: FC<SidebarDataListProps> = ({
 
   const stateUpdateFunctions = {
     chats: setChats,
+    builder: setBuilderProjects,
     presets: setPresets,
     prompts: setPrompts,
     files: setFiles,

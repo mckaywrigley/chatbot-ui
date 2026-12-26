@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dialog"
 import { ChatbotUIContext } from "@/context/context"
 import { deleteAssistant } from "@/db/assistants"
+import { deleteBuilderProject } from "@/db/builder"
 import { deleteChat } from "@/db/chats"
 import { deleteCollection } from "@/db/collections"
 import { deleteFile } from "@/db/files"
@@ -33,6 +34,7 @@ export const SidebarDeleteItem: FC<SidebarDeleteItemProps> = ({
 }) => {
   const {
     setChats,
+    setBuilderProjects,
     setPresets,
     setPrompts,
     setFiles,
@@ -49,6 +51,9 @@ export const SidebarDeleteItem: FC<SidebarDeleteItemProps> = ({
   const deleteFunctions = {
     chats: async (chat: Tables<"chats">) => {
       await deleteChat(chat.id)
+    },
+    builder: async (project: Tables<"builder_projects">) => {
+      await deleteBuilderProject(project.id)
     },
     presets: async (preset: Tables<"presets">) => {
       await deletePreset(preset.id)
@@ -79,6 +84,7 @@ export const SidebarDeleteItem: FC<SidebarDeleteItemProps> = ({
 
   const stateUpdateFunctions = {
     chats: setChats,
+    builder: setBuilderProjects,
     presets: setPresets,
     prompts: setPrompts,
     files: setFiles,

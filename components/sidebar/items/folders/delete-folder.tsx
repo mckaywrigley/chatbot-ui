@@ -28,6 +28,7 @@ export const DeleteFolder: FC<DeleteFolderProps> = ({
 }) => {
   const {
     setChats,
+    setBuilderProjects,
     setFolders,
     setPresets,
     setPrompts,
@@ -44,6 +45,7 @@ export const DeleteFolder: FC<DeleteFolderProps> = ({
 
   const stateUpdateFunctions = {
     chats: setChats,
+    builder: setBuilderProjects,
     presets: setPresets,
     prompts: setPrompts,
     files: setFiles,
@@ -83,8 +85,11 @@ export const DeleteFolder: FC<DeleteFolderProps> = ({
 
     if (!setStateFunction) return
 
+    const tableName =
+      contentType === "builder" ? "builder_projects" : contentType
+
     const { error } = await supabase
-      .from(contentType)
+      .from(tableName)
       .delete()
       .eq("folder_id", folder.id)
 

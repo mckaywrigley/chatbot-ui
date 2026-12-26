@@ -1,4 +1,5 @@
 import "./assistants"
+import "./builder"
 import "./chats"
 import "./file-items"
 import "./files"

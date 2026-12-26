@@ -1,5 +1,6 @@
 export type ContentType =
   | "chats"
+  | "builder"
   | "presets"
   | "prompts"
   | "files"

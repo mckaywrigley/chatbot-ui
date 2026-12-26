@@ -3,6 +3,7 @@ import {
   IconAdjustmentsHorizontal,
   IconBolt,
   IconBooks,
+  IconBrowser,
   IconFile,
   IconMessage,
   IconPencil,
@@ -26,10 +27,16 @@ export const SidebarSwitcher: FC<SidebarSwitcherProps> = ({
 }) => {
   return (
     <div className="flex flex-col justify-between border-r-2 pb-5">
-      <TabsList className="bg-background grid h-[440px] grid-rows-7">
+      <TabsList className="bg-background grid h-[495px] grid-rows-9">
         <SidebarSwitchItem
           icon={<IconMessage size={SIDEBAR_ICON_SIZE} />}
           contentType="chats"
+          onContentTypeChange={onContentTypeChange}
+        />
+
+        <SidebarSwitchItem
+          icon={<IconBrowser size={SIDEBAR_ICON_SIZE} />}
+          contentType="builder"
           onContentTypeChange={onContentTypeChange}
         />
 

@@ -11,6 +11,7 @@ import { createAssistantCollections } from "@/db/assistant-collections"
 import { createAssistantFiles } from "@/db/assistant-files"
 import { createAssistantTools } from "@/db/assistant-tools"
 import { createAssistant, updateAssistant } from "@/db/assistants"
+import { createBuilderProject } from "@/db/builder"
 import { createChat } from "@/db/chats"
 import { createCollectionFiles } from "@/db/collection-files"
 import { createCollection } from "@/db/collections"
@@ -49,6 +50,7 @@ export const SidebarCreateItem: FC<SidebarCreateItemProps> = ({
   const {
     selectedWorkspace,
     setChats,
+    setBuilderProjects,
     setPresets,
     setPrompts,
     setFiles,
@@ -65,6 +67,7 @@ export const SidebarCreateItem: FC<SidebarCreateItemProps> = ({
 
   const createFunctions = {
     chats: createChat,
+    builder: createBuilderProject,
     presets: createPreset,
     prompts: createPrompt,
     files: async (
@@ -175,6 +178,7 @@ export const SidebarCreateItem: FC<SidebarCreateItemProps> = ({
 
   const stateUpdateFunctions = {
     chats: setChats,
+    builder: setBuilderProjects,
     presets: setPresets,
     prompts: setPrompts,
     files: setFiles,
