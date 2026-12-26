@@ -17,6 +17,7 @@ export const Sidebar: FC<SidebarProps> = ({ contentType, showSidebar }) => {
   const {
     folders,
     chats,
+    builderProjects,
     presets,
     prompts,
     files,
@@ -27,6 +28,7 @@ export const Sidebar: FC<SidebarProps> = ({ contentType, showSidebar }) => {
   } = useContext(ChatbotUIContext)
 
   const chatFolders = folders.filter(folder => folder.type === "chats")
+  const builderFolders = folders.filter(folder => folder.type === "builder")
   const presetFolders = folders.filter(folder => folder.type === "presets")
   const promptFolders = folders.filter(folder => folder.type === "prompts")
   const filesFolders = folders.filter(folder => folder.type === "files")
@@ -71,6 +73,13 @@ export const Sidebar: FC<SidebarProps> = ({ contentType, showSidebar }) => {
           switch (contentType) {
             case "chats":
               return renderSidebarContent("chats", chats, chatFolders)
+
+            case "builder":
+              return renderSidebarContent(
+                "builder",
+                builderProjects,
+                builderFolders
+              )
 
             case "presets":
               return renderSidebarContent("presets", presets, presetFolders)

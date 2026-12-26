@@ -3,6 +3,7 @@ import { ChatbotUIContext } from "@/context/context"
 import { createFolder } from "@/db/folders"
 import { ContentType } from "@/types"
 import { IconFolderPlus, IconPlus } from "@tabler/icons-react"
+import { useRouter } from "next/navigation"
 import { FC, useContext, useState } from "react"
 import { Button } from "../ui/button"
 import { CreateAssistant } from "./items/assistants/create-assistant"
@@ -22,6 +23,7 @@ export const SidebarCreateButtons: FC<SidebarCreateButtonsProps> = ({
   contentType,
   hasData
 }) => {
+  const router = useRouter()
   const { profile, selectedWorkspace, folders, setFolders } =
     useContext(ChatbotUIContext)
   const { handleNewChat } = useChatHandler()
@@ -53,6 +55,12 @@ export const SidebarCreateButtons: FC<SidebarCreateButtonsProps> = ({
       case "chats":
         return async () => {
           handleNewChat()
+        }
+
+      case "builder":
+        return async () => {
+          if (!selectedWorkspace) return
+          router.push(`/${selectedWorkspace.id}/builder`)
         }
 
       case "presets":
@@ -100,8 +108,10 @@ export const SidebarCreateButtons: FC<SidebarCreateButtonsProps> = ({
       <Button className="flex h-[36px] grow" onClick={getCreateFunction()}>
         <IconPlus className="mr-1" size={20} />
         New{" "}
-        {contentType.charAt(0).toUpperCase() +
-          contentType.slice(1, contentType.length - 1)}
+        {contentType === "builder"
+          ? "Website"
+          : contentType.charAt(0).toUpperCase() +
+            contentType.slice(1, contentType.length - 1)}
       </Button>
 
       {hasData && (

@@ -15,7 +15,11 @@ export const SidebarSearch: FC<SidebarSearchProps> = ({
 }) => {
   return (
     <Input
-      placeholder={`Search ${contentType}...`}
+      placeholder={
+        contentType === "builder"
+          ? "Search websites..."
+          : `Search ${contentType}...`
+      }
       value={searchTerm}
       onChange={e => setSearchTerm(e.target.value)}
     />

@@ -20,6 +20,12 @@ interface ChatbotUIContext {
   // ITEMS STORE
   assistants: Tables<"assistants">[]
   setAssistants: Dispatch<SetStateAction<Tables<"assistants">[]>>
+  builderProjects: Tables<"builder_projects">[]
+  setBuilderProjects: Dispatch<SetStateAction<Tables<"builder_projects">[]>>
+  selectedBuilderProject: Tables<"builder_projects"> | null
+  setSelectedBuilderProject: Dispatch<
+    SetStateAction<Tables<"builder_projects"> | null>
+  >
   collections: Tables<"collections">[]
   setCollections: Dispatch<SetStateAction<Tables<"collections">[]>>
   chats: Tables<"chats">[]
@@ -146,6 +152,10 @@ export const ChatbotUIContext = createContext<ChatbotUIContext>({
   // ITEMS STORE
   assistants: [],
   setAssistants: () => {},
+  builderProjects: [],
+  setBuilderProjects: () => {},
+  selectedBuilderProject: null,
+  setSelectedBuilderProject: () => {},
   collections: [],
   setCollections: () => {},
   chats: [],

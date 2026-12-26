@@ -40,6 +40,11 @@ export const GlobalState: FC<GlobalStateProps> = ({ children }) => {
 
   // ITEMS STORE
   const [assistants, setAssistants] = useState<Tables<"assistants">[]>([])
+  const [builderProjects, setBuilderProjects] = useState<
+    Tables<"builder_projects">[]
+  >([])
+  const [selectedBuilderProject, setSelectedBuilderProject] =
+    useState<Tables<"builder_projects"> | null>(null)
   const [collections, setCollections] = useState<Tables<"collections">[]>([])
   const [chats, setChats] = useState<Tables<"chats">[]>([])
   const [files, setFiles] = useState<Tables<"files">[]>([])
@@ -207,6 +212,10 @@ export const GlobalState: FC<GlobalStateProps> = ({ children }) => {
         // ITEMS STORE
         assistants,
         setAssistants,
+        builderProjects,
+        setBuilderProjects,
+        selectedBuilderProject,
+        setSelectedBuilderProject,
         collections,
         setCollections,
         chats,

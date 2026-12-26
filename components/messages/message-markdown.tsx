@@ -50,7 +50,6 @@ export const MessageMarkdown: FC<MessageMarkdownProps> = ({ content }) => {
 
           return (
             <MessageCodeBlock
-              key={Math.random()}
               language={(match && match[1]) || ""}
               value={String(childArray).replace(/\n$/, "")}
               {...props}

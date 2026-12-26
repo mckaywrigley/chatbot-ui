@@ -3,6 +3,7 @@ import { Tables } from "@/supabase/types"
 export type DataListType =
   | Tables<"collections">[]
   | Tables<"chats">[]
+  | Tables<"builder_projects">[]
   | Tables<"presets">[]
   | Tables<"prompts">[]
   | Tables<"files">[]
@@ -13,6 +14,7 @@ export type DataListType =
 export type DataItemType =
   | Tables<"collections">
   | Tables<"chats">
+  | Tables<"builder_projects">
   | Tables<"presets">
   | Tables<"prompts">
   | Tables<"files">

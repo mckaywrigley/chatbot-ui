@@ -77,6 +77,7 @@ import {
   getToolWorkspacesByToolId,
   updateTool
 } from "@/db/tools"
+import { updateBuilderProject } from "@/db/builder"
 import { convertBlobToBase64 } from "@/lib/blob-to-b64"
 import { Tables, TablesUpdate } from "@/supabase/types"
 import { CollectionFile, ContentType, DataItemType } from "@/types"
@@ -106,6 +107,7 @@ export const SidebarUpdateItem: FC<SidebarUpdateItemProps> = ({
     workspaces,
     selectedWorkspace,
     setChats,
+    setBuilderProjects,
     setPresets,
     setPrompts,
     setFiles,
@@ -172,6 +174,7 @@ export const SidebarUpdateItem: FC<SidebarUpdateItemProps> = ({
 
   const renderState = {
     chats: null,
+    builder: null,
     presets: null,
     prompts: null,
     files: null,
@@ -201,6 +204,7 @@ export const SidebarUpdateItem: FC<SidebarUpdateItemProps> = ({
 
   const fetchDataFunctions = {
     chats: null,
+    builder: null,
     presets: null,
     prompts: null,
     files: null,
@@ -231,6 +235,7 @@ export const SidebarUpdateItem: FC<SidebarUpdateItemProps> = ({
 
   const fetchWorkpaceFunctions = {
     chats: null,
+    builder: null,
     presets: async (presetId: string) => {
       const item = await getPresetWorkspacesByPresetId(presetId)
       return item.workspaces
@@ -327,6 +332,7 @@ export const SidebarUpdateItem: FC<SidebarUpdateItemProps> = ({
 
   const updateFunctions = {
     chats: updateChat,
+    builder: updateBuilderProject,
     presets: async (presetId: string, updateState: TablesUpdate<"presets">) => {
       const updatedPreset = await updatePreset(presetId, updateState)
 
@@ -573,6 +579,7 @@ export const SidebarUpdateItem: FC<SidebarUpdateItemProps> = ({
 
   const stateUpdateFunctions = {
     chats: setChats,
+    builder: setBuilderProjects,
     presets: setPresets,
     prompts: setPrompts,
     files: setFiles,
