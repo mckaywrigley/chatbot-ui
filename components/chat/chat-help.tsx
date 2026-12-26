@@ -3,7 +3,8 @@ import {
   IconBrandGithub,
   IconBrandX,
   IconHelpCircle,
-  IconQuestionMark
+  IconQuestionMark,
+  IconTool
 } from "@tabler/icons-react"
 import Link from "next/link"
 import { FC, useState } from "react"
@@ -65,6 +66,18 @@ export const ChatHelp: FC<ChatHelpProps> = ({}) => {
             </Link>
           </div>
         </DropdownMenuLabel>
+
+        <DropdownMenuSeparator />
+
+        <DropdownMenuItem asChild>
+          <Link
+            href="/toolkit"
+            className="flex cursor-pointer items-center gap-2"
+          >
+            <IconTool size={16} />
+            <span>AI Engineering Toolkit</span>
+          </Link>
+        </DropdownMenuItem>
 
         <DropdownMenuSeparator />
 
