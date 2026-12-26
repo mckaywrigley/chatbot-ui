@@ -15,6 +15,7 @@ import Link from "next/link"
 import { FC } from "react"
 import { TabsList } from "../ui/tabs"
 import { WithTooltip } from "../ui/with-tooltip"
+import { InstallAppButton } from "../utility/install-app-button"
 import { ProfileSettings } from "../utility/profile-settings"
 import { SidebarSwitchItem } from "./sidebar-switch-item"
 
@@ -91,6 +92,8 @@ export const SidebarSwitcher: FC<SidebarSwitcherProps> = ({
 
         {/* TODO */}
         {/* <Alerts /> */}
+
+        <InstallAppButton iconSize={SIDEBAR_ICON_SIZE} />
 
         <WithTooltip
           display={<div>AI Engineering Toolkit</div>}
